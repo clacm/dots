@@ -70,7 +70,7 @@ alias fuckg="spoof-dpi google-chrome --proxy-server='http://127.0.0.1:8080'"
 alias bs="yarn build && yarn start"
 alias pd='pnpm dev'
 eval "$(starship init zsh)"
-neofetch
+fastfetch
 
 
 # Added by LM Studio CLI (lms)

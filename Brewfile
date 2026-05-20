@@ -1,8 +1,6 @@
 # Core tools needed by these dotfiles.
 # Add more as you need them; this is the minimum for nvim/tmux/zsh/prompt to look right.
 
-tap "homebrew/bundle"
-
 # Dotfile management
 brew "stow"
 
@@ -18,7 +16,7 @@ brew "neovim"
 
 # CLI utilities used in aliases / zshrc
 brew "eza"          # `ls` alias
-brew "neofetch"     # printed at shell startup
+brew "fastfetch"    # printed at shell startup (neofetch replacement)
 brew "lazygit"      # `lg` alias
 brew "git"
 brew "go"           # used to set PATH in .zshrc
