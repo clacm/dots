@@ -1,0 +1,15 @@
+# Local secrets / machine-specific overrides
+.zshrc.local
+*.local
+
+# macOS
+.DS_Store
+
+# Backups created by install.sh
+*.backup
+*.backup.*
+
+# Editor
+.vscode/
+.idea/
+*.swp

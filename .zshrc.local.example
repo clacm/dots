@@ -1,0 +1,11 @@
+# Local, machine-specific overrides for ~/.zshrc.
+# Copy this to ~/.zshrc.local and edit. NEVER commit ~/.zshrc.local.
+#
+# Use this file for:
+#   - Secrets (API tokens, auth tokens, etc.)
+#   - Per-machine PATH additions
+#   - Work-only or personal-only aliases
+
+# Example:
+# export SQLC_AUTH_TOKEN="your-token-here"
+# export OPENAI_API_KEY="..."
