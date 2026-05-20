@@ -44,7 +44,31 @@ if [[ ! -d "$HOME/.tmux/plugins/tpm" ]]; then
   git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
 fi
 
-# 6. Move pre-existing dotfiles out of the way so stow can symlink
+# 6. Safety check: if ~/.zshrc already exists but ~/.zshrc.local doesn't,
+#    the user probably has secrets / machine-specific settings in ~/.zshrc
+#    that would stop working after we stow. Refuse and give instructions.
+if [[ -f "$HOME/.zshrc" && ! -L "$HOME/.zshrc" && ! -f "$HOME/.zshrc.local" ]]; then
+  cat <<EOF
+
+  STOPPED: ${HOME}/.zshrc exists and looks like it was set up before this repo.
+  It probably has machine-specific exports (API keys, work secrets, PATH tweaks)
+  that won't be loaded after stow replaces it.
+
+  Do this first:
+    1. diff ${HOME}/.zshrc ${DOTFILES_DIR}/zsh/.zshrc
+    2. Copy any export/alias lines that are unique to this machine into
+       ${HOME}/.zshrc.local  (this file is gitignored and sourced by the
+       repo .zshrc on every shell start).
+    3. Re-run ./install.sh
+
+  If you do not care about the current ${HOME}/.zshrc, just delete it (or
+  move it aside) and re-run. The script always backs up anyway.
+
+EOF
+  exit 1
+fi
+
+# Move pre-existing dotfiles out of the way so stow can symlink
 log "Backing up any conflicting files to *.backup"
 for f in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.tmux.conf"; do
   if [[ -f "$f" && ! -L "$f" ]]; then
